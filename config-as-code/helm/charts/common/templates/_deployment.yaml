@@ -155,6 +155,11 @@ spec:
         {{- if or (index .Values "global" "tracing-enabled") (index .Values "tracing-enabled") }} 
           {{- tpl  .Values.extraEnv.jaeger . | nindent 12 }}         
         {{- end }}
+        {{- $jto := index .Values "java-tool-options" }}
+        {{- if and $jto (not (contains "JAVA_TOOL_OPTIONS" (.Values.env | default ""))) }}
+            - name: JAVA_TOOL_OPTIONS
+              value: {{ $jto | quote }}
+        {{- end }}
       {{- end }}
       {{- if .Values.resources }}                                     
           resources:

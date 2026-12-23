@@ -217,6 +217,7 @@ microplan-ui:
       ';" 
 
 egov-filestore:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   volume: /opt/eGov/filestore
   is-s3-enabled: false
   minio-enabled: false
@@ -228,6 +229,7 @@ egov-filestore:
 #  fixed-bucketname: health-egov-assets  ## Add filestore bucket name
 
 egov-idgen:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   idformat-from-mdms: "true"
   java-args: -Dspring.profiles.active=monitoring
   heap: "-Xmx192m -Xms192m"
@@ -313,6 +315,7 @@ audit-service:
 #   java-args: -Dspring.profiles.active=monitoring
 
 egov-indexer:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   heap: "-Xmx512m -Xms512m"
   memory_limits: "768Mi"
   initContainers:
@@ -406,6 +409,7 @@ attendance-service:
   contracts-revision-topic: "contracts-revision"
 
 health-expense:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   tracing-enabled: true
   java-enable-debug: true
   business-workflow-status-map: "{'EXPENSE.WAGES':'false','PAYMENTS.BILL':'true','PAYMENTS.BILLDETAILS':'true'}"
@@ -416,6 +420,7 @@ health-expense:
   egov-mdms-v2-search-endpoint: "/mdms-v2/v1/_search"
 
 health-expense-calculator:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   tracing-enabled: true
   java-enable-debug: true
   egov-mdms-service-endpoint-key: "/mdms-v2/v1/_search"
@@ -426,6 +431,7 @@ health-expense-calculator:
   bill-generation-async-topic: "bill-generation-async-topic"
 
 health-muster-roll:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   tracing-enabled: true
   java-enable-debug: true
   musterroll-default-offset: 0
@@ -450,6 +456,7 @@ health-muster-roll:
   musterroll-validate-attendance-register-enabled: "true"
 
 egov-workflow-v2:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   logging-level: "DEBUG"
   java-args: -Dspring.profiles.active=monitoring
   heap: "-Xmx192m -Xms192m"
@@ -637,6 +644,7 @@ grafana:
   dashboardsFolder: /work-dir/health-campaign-config/monitoring-dashboards
 
 project:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   replicas: 1
   heap: "-Xmx2g -Xms2g"
   memory_limits: "2Gi"
@@ -685,6 +693,7 @@ hcm-moz-impl:
   #   limits:
   #     memory: "2Gi"
 health-attendance:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
   java-enable-debug: true
   heap: "-Xmx256m -Xms256m"
   memory_limits: 512Mi
@@ -781,3 +790,25 @@ loki:
     table_manager:
       retention_deletes_enabled: true
       retention_period: 168h
+
+# JAVA_TOOL_OPTIONS for JDK 17 services (java4shell / Base64 intrinsics mitigation)
+boundary-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
+egov-accesscontrol:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
+egov-enc-service:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
+egov-localization:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
+facility:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
+household:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
+individual:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
+mdms-v2:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
+referralmanagement:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
+stock:
+  java-tool-options: "-XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics"
